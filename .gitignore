@@ -1,1 +1,8 @@
 .worktrees/
+.venv/
+__pycache__/
+*.pyc
+*.pth
+trades.csv
+portfolio.csv
+*.csv
