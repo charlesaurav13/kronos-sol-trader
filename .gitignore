@@ -6,3 +6,6 @@ __pycache__/
 trades.csv
 portfolio.csv
 *.csv
+.env
+.env.local
+.DS_Store
