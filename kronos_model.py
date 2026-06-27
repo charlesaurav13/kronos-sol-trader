@@ -55,6 +55,9 @@ class KronosModel:
     def _derive(self, current: float, pred_df: pd.DataFrame) -> tuple[Literal["up", "down"], float]:
         closes = pred_df["close"].values.astype(float)
         direction: Literal["up", "down"] = "up" if closes[-1] > current else "down"
+        if len(closes) < 2:
+            magnitude = min(abs(closes[-1] - current) / (abs(current) + 1e-9) * 20.0, 1.0)
+            return direction, round(0.4 * magnitude, 4)
         changes = np.diff(closes)
         consistency = float(np.mean(changes > 0)) if direction == "up" else float(np.mean(changes < 0))
         magnitude = min(abs(closes[-1] - current) / (abs(current) + 1e-9) * 20.0, 1.0)
