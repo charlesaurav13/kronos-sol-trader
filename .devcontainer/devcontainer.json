@@ -1,0 +1,28 @@
+{
+  "name": "Kronos SOL Trader",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "postCreateCommand": "pip install -r requirements.txt",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python"
+      }
+    }
+  },
+  "secrets": {
+    "BINANCE_API_KEY": {
+      "description": "Binance Futures API Key (testnet or live)"
+    },
+    "BINANCE_API_SECRET": {
+      "description": "Binance Futures API Secret (testnet or live)"
+    }
+  },
+  "remoteEnv": {
+    "BINANCE_API_KEY": "${localEnv:BINANCE_API_KEY}",
+    "BINANCE_API_SECRET": "${localEnv:BINANCE_API_SECRET}"
+  }
+}
